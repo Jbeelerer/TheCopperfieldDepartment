@@ -218,7 +218,7 @@ public class GameManager : MonoBehaviour, ISavable
             if (turnOnLight)
             {
                 inspectionCam.GetComponentInChildren<Light>(true).gameObject.SetActive(true);
-                AudioManager.instance.PlayAudio(lightOnSound);
+                am.PlayAudio(lightOnSound);
             }
             inspectionCam.transform.position = o.position + lookingDirection;
             vcam.LookAt = o;
@@ -243,7 +243,7 @@ public class GameManager : MonoBehaviour, ISavable
             if (inspectionLight.activeInHierarchy)
             {
                 inspectionLight.SetActive(false);
-                AudioManager.instance.PlayAudio(lightOffSound);
+                am.PlayAudio(lightOffSound);
             }
             inspectionCam.SetActive(state == GameState.Inspecting ||state == GameState.DayOver|| state == GameState.InArchive);
         }
@@ -581,17 +581,7 @@ public class GameManager : MonoBehaviour, ISavable
             DayIntro();
         }
         //SetGameState(GameState.Playing);
-        calendarLoad = false; 
-            print("ringing--- ---> neeew: "+day);
-        if (day == firstArchiveDay || devCase == firstArchiveDay)
-        {
-            StartCoroutine(FindFirstObjectByType<Phone>().RingWhenReady("archiveIntro"));
-        } 
-        else if (day == 6 || devCase == 6)
-        {
-            StartCoroutine(FindFirstObjectByType<Phone>().RingWhenReady("floorplan"));
-        }
-      
+        calendarLoad = false;
     }
     public void TriggerKeySpawnKey()
     {
@@ -811,6 +801,14 @@ public class GameManager : MonoBehaviour, ISavable
         } 
         StartCoroutine(narration.BlackScreenEnumerator(false));;
 
+        if (day == firstArchiveDay || devCase == firstArchiveDay)
+        {
+            StartCoroutine(FindFirstObjectByType<Phone>().RingWhenReady("archiveIntro"));
+        }
+        else if (day == 6 || devCase == 6)
+        {
+            StartCoroutine(FindFirstObjectByType<Phone>().RingWhenReady("floorplan"));
+        }
         am.FadeInMusic(4f);
         SetGameState(GameState.Playing);
         if (!triggeredFromNightTransition)

@@ -45,11 +45,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   day: 1
+  endDay: 10
   investigationState: 0
   OnNewDay:
     m_PersistentCalls:
       m_Calls: []
   StateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  BeforeStateChanged:
     m_PersistentCalls:
       m_Calls: []
   InvestigationStateChanged:
@@ -59,8 +63,46 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   devCase: 0
+  mails: []
   posts: []
+  dayOrder:
+  - 1
+  - 1Intro
+  - 2Unhinged
+  - 3Spiritual
+  - 4StolenSupplies
+  - 5Martin
+  - 6RoomLayout
+  - 7MurderMistery
+  - 8LunchThief
+  - 9Manifesto
+  - 91MotivationalQuotes
+  - 92MetaPuzzle
+  - 93Deadplants Rebranding
+  - 94Related
+  - 95suboptimal
+  - 96SomebodyDifferent
+  - 97PlantThief
+  - 98FingerFood
+  - 99Contagious
+  - 991OnToSomething
+  - 992PowerOutage
+  - 993PowerOutage
+  - 994MetaPuzzle3
   newDayPrefab: {fileID: 8917691353879250159, guid: 9df46af76047748c089dd33153faf61e,
     type: 3}
+  feedbackReportPrefab: {fileID: 5696694456642337176, guid: 422d0a769adbe4ca894daabcf9d33095,
+    type: 3}
+  dayIntro: {fileID: 8917691353879250159, guid: 4e86296eb62b24ab19dc617f004c55a1,
+    type: 3}
   narration: {fileID: 0}
-  door: {fileID: 8300000, guid: f4b21d31f5a444938917ef3967280827, type: 3}
+  doorSound: {fileID: 8300000, guid: f4b21d31f5a444938917ef3967280827, type: 3}
+  lightOnSound: {fileID: 8300000, guid: fb4e3450fdd5e144381cff1f013e0567, type: 3}
+  lightOffSound: {fileID: 8300000, guid: 9c32c43bf18bb5e43b9c5fa14d55de66, type: 3}
+  currentlyAccused: {fileID: 0}
+  calendarLoad: 0
+  lastSuspectForm: {fileID: 0}
+  keyPrefab: {fileID: 3565217909620139223, guid: 000fc887253574c1f90f95eb7f2029ca,
+    type: 3}
+  keySpawnPos: {fileID: 0}
+  doorKeyAnim: {fileID: 0}
