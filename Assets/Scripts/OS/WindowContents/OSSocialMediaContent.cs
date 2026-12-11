@@ -59,7 +59,7 @@ public class OSSocialMediaContent : MonoBehaviour
 
         pinUserDefaultSprite = profilePageheader.Find("PinUser").GetComponent<Button>().image.sprite;
 
-        if (GameManager.instance.GetDay() < 5)
+        if (GameManager.instance.GetDay() < 7)
             profilePageheader.Find("HackUser").gameObject.SetActive(false);
 
         customDay = GameManager.instance.GetDay();
@@ -362,7 +362,7 @@ public class OSSocialMediaContent : MonoBehaviour
         searchBar.Find("SearchText").GetComponent<TextMeshProUGUI>().text = text;
         backButton.SetActive(backButtonFunc != null);
         // Show day change buttons if on home screen and already unlocked
-        changeDayButtons.SetActive(backButtonFunc == null && GameManager.instance.GetDay() > 7);
+        changeDayButtons.SetActive(backButtonFunc == null && GameManager.instance.GetDay() > 10);
 
         if (backButtonFunc != null)
         {
